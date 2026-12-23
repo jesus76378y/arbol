@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Un árbol para ti</title>
+<meta name="claude:search" content="Árbol de Navidad interactivo. Se tocan las esferas para encenderlas y leer mensajes, y al final brilla la estrella. Fondo azul noche con nieve.">
+<link href="https://fonts.googleapis.com/css2?family=Gloock&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:inherit}
+body{margin:0;background:#0f1d35;color:#f5efdf;font:19px/1.6 Gloock,serif;text-align:center;padding:24px 16px}
+#arbol{position:relative;width:min(100%,340px);aspect-ratio:3/4;margin:auto}
+#pino{position:absolute;inset:14% 0 10%;background:#1f6b4a;clip-path:polygon(50% 0,72% 30%,63% 30%,86% 62%,74% 62%,100% 100%,0 100%,26% 62%,14% 62%,37% 30%,28% 30%)}
+#tronco{position:absolute;left:44%;bottom:0;width:12%;height:10%;background:#7a4b2a}
+#estrella{position:absolute;left:50%;top:2%;translate:-50%;font-size:52px;color:#56617a;transition:.8s}
+#estrella.on{color:#ffd93d;text-shadow:0 0 30px #ffd93d}
+.bola{position:absolute;width:42px;height:42px;translate:-50% -50%;border-radius:50%;border:0;background:#8d97ad;cursor:pointer;transition:.4s}
+.bola.on{background:var(--c);box-shadow:0 0 24px var(--c)}
+#msg{min-height:5em;color:#ffe6bd}
+.copo{position:fixed;top:-5vh;pointer-events:none;animation:cae 9s linear forwards}
+@keyframes cae{to{transform:translateY(110vh)}}
+</style>
+</head>
+<body>
+<h1 style="font-weight:400;font-size:1.7rem;margin:0">Un árbol para ti</h1>
+<p>Enciende las esferas</p>
+<div id="arbol"><div id="pino"></div><div id="tronco"></div><div id="estrella">★</div></div>
+<p id="msg" aria-live="polite"></p>
+<script>
+const msgs=['Extraño tus lindos apodos','Extraño tu cariño','Extraño tu personalidad','Me voy a esforzar','Ojalá tengas una Navidad muy bonita'];
+const vistas=new Set();
+[[50,32,'#ff5c5c'],[40,48,'#5aa9ff'],[62,55,'#ffd93d'],[30,75,'#ff8fa8'],[68,78,'#b98cff']].forEach(([x,y,c],i)=>{
+ const b=document.createElement('button');b.className='bola';b.style.cssText=`left:${x}%;top:${y}%;--c:${c}`;b.setAttribute('aria-label','Esfera '+(i+1));
+ b.onclick=()=>{b.classList.add('on');vistas.add(i);const fin=vistas.size===5;document.getElementById('estrella').classList.toggle('on',fin);
+  document.getElementById('msg').textContent=msgs[i]+(fin?'. Feliz Navidad':'');};
+ document.getElementById('arbol').appendChild(b);});
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{const p=document.createElement('span');p.className='copo';p.textContent='❄';p.style.left=Math.random()*95+'vw';document.body.appendChild(p);setTimeout(()=>p.remove(),9000);},500);
+</script>
+</body>
+</html>
